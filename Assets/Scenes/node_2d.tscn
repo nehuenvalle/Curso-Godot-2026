@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cxdbvf5ji7l7j"]
+
+[ext_resource type="Texture2D" uid="uid://bkgjh5ditollt" path="res://icon.svg" id="1_ja728"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nhpq5"]
+
+[sub_resource type="Gradient" id="Gradient_8t2v2"]
+offsets = PackedFloat32Array(0.006024096, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nhpq5"]
+gradient = SubResource("Gradient_8t2v2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.84782606, 0.20434782)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhpq5"]
+size = Vector2(127, 126)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ja728"]
+polygon = PackedVector2Array(59.1, -64, -59, -64, -63.8, -59, -64, 61, -60.3, 64, 59.6, 64, 63.9, 59, 64, -61.1)
+
+[node name="Node2D" type="Node2D" unique_id=1146674347]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1049287371]
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1150716263]
+position = Vector2(503, 263)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1758027312]
+shape = SubResource("CircleShape2D_nhpq5")
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=290189303]
+position = Vector2(-444, -290)
+polygon = PackedVector2Array(-1, 647, 1153, 647, 1164, -15, -143, -32, -224, 640)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=165708519]
+position = Vector2(219.00003, 465)
+scale = Vector2(11.343749, 10.496094)
+color = Color(1, 0.29803923, 1, 1)
+energy = 0.35
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_nhpq5")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=601203738]
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D2" unique_id=502579441]
+position = Vector2(434, 443)
+texture = ExtResource("1_ja728")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=588553287]
+position = Vector2(432.5, 445)
+shape = SubResource("RectangleShape2D_nhpq5")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="StaticBody2D2" unique_id=1463125101]
+position = Vector2(433, 445)
+occluder = SubResource("OccluderPolygon2D_ja728")
