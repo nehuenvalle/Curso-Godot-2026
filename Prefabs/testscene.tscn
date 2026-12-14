@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bdmkfsbqwaatl"]
+
+[ext_resource type="PackedScene" uid="uid://cmv8vd6dwpa7y" path="res://Prefabs/lamp.tscn" id="1_jt1nf"]
+[ext_resource type="PackedScene" uid="uid://c306prtvyd16j" path="res://Prefabs/player.tscn" id="2_u2eym"]
+
+[node name="Node2D" type="Node2D" unique_id=365345708]
+
+[node name="Lamp" parent="." unique_id=1759791399 instance=ExtResource("1_jt1nf")]
+position = Vector2(870, 416)
+
+[node name="Player" parent="." unique_id=130898959 instance=ExtResource("2_u2eym")]
+position = Vector2(426, 237)

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cxdbvf5ji7l7j"]
+
+[ext_resource type="Texture2D" uid="uid://bkgjh5ditollt" path="res://icon.svg" id="1_ja728"]
+[ext_resource type="PackedScene" uid="uid://cmv8vd6dwpa7y" path="res://Prefabs/lamp.tscn" id="2_v1qfn"]
+[ext_resource type="PackedScene" uid="uid://c306prtvyd16j" path="res://Prefabs/player.tscn" id="3_hh5uf"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ja728"]
+polygon = PackedVector2Array(59.1, -64, -59, -64, -63.8, -59, -64, 61, -60.3, 64, 59.6, 64, 63.9, 59, 64, -61.1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhpq5"]
+size = Vector2(127, 126)
+
+[node name="Node2D" type="Node2D" unique_id=1146674347]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1049287371]
+color = Color(0.01773239, 0.017732395, 0.017732374, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="CanvasModulate" unique_id=290189303]
+position = Vector2(62, 1)
+polygon = PackedVector2Array(-1, 647, 1153, 647, 1164, -15, -143, -32, -224, 640)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=601203738]
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D2" unique_id=502579441]
+position = Vector2(434, 443)
+texture = ExtResource("1_ja728")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="StaticBody2D2" unique_id=1463125101]
+position = Vector2(433, 445)
+occluder = SubResource("OccluderPolygon2D_ja728")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=588553287]
+position = Vector2(432.5, 445)
+shape = SubResource("RectangleShape2D_nhpq5")
+
+[node name="Lamp" parent="." unique_id=1759791399 instance=ExtResource("2_v1qfn")]
+modulate = Color(0.18359044, 0.18359044, 0.18359044, 1)
+position = Vector2(529, 318)
+
+[node name="PlayerNode" parent="." unique_id=1998451234 instance=ExtResource("3_hh5uf")]
+modulate = Color(0.26657522, 0.2665752, 0.2665752, 1)
+position = Vector2(276, 193)
+
+[node name="Lamp2" parent="." unique_id=1580670660 instance=ExtResource("2_v1qfn")]
+modulate = Color(0.18359044, 0.18359044, 0.18359044, 1)
+position = Vector2(599, 590)
+
+[node name="Lamp3" parent="." unique_id=1974326567 instance=ExtResource("2_v1qfn")]
+modulate = Color(0.18359044, 0.18359044, 0.18359044, 1)
+position = Vector2(287, 550)

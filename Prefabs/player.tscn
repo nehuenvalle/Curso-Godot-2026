@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c306prtvyd16j"]
+
+[ext_resource type="Script" uid="uid://bkea2qw8go3f1" path="res://Prefabs/player_movement.gd" id="1_y6xdh"]
+[ext_resource type="Script" uid="uid://bapb4nfxrd7cv" path="res://Prefabs/Interaction.gd" id="2_5wxv7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhpq5"]
+size = Vector2(44, 79)
+
+[node name="PlayerNode" type="Node2D" unique_id=1998451234]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1426283642 groups=["player"]]
+script = ExtResource("1_y6xdh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=571926878]
+position = Vector2(162, 95)
+shape = SubResource("RectangleShape2D_nhpq5")
+
+[node name="Polygon2D" type="Polygon2D" parent="Player" unique_id=1868043568]
+position = Vector2(150, 94)
+polygon = PackedVector2Array(-11, 41, 34, 41, 34, -39, 11.441437, -39, -10, -39)
+
+[node name="Interaction" type="Node" parent="." unique_id=1569351739 groups=["Interaction"]]
+script = ExtResource("2_5wxv7")
